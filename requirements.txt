@@ -1,0 +1,12 @@
+pandas
+numpy
+yfinance
+plotly
+matplotlib
+scikit-learn
+xgboost
+lightgbm
+catboost
+ta
+PyYAML
+pytest

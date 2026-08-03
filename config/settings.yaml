@@ -1,0 +1,16 @@
+project:
+  name: QuantLab
+  version: 0.1
+
+data:
+  ticker: NVDA
+  start_date: "2015-01-01"
+  end_date: null
+  interval: "1d"
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+
+logging:
+  level: INFO
