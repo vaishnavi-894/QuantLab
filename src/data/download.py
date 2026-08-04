@@ -1,16 +1,14 @@
 """
 download.py
 
-Purpose
--------
-Download historical stock market data from Yahoo Finance.
+Purpose : Download historical stock market data from Yahoo Finance.
 
-Responsibilities
-----------------
-1. Read project configuration.
-2. Download historical data.
-3. Save raw CSV.
-4. Generate metadata.
+Responsibilities:
+- Load project configuration.
+- Initialize application logger.
+- Download historical stock market data.
+- Save raw market data.
+- Generate metadata.
 
 This module DOES NOT
 
@@ -19,22 +17,29 @@ This module DOES NOT
 - train models
 - create plots
 """
+
+import pandas as pd
+import yfinance as yf
+from datetime import datetime
+from pathlib import Path
 from src.utils.config import load_config
+from src.utils.logger import setup_logger
 
-def load_config():
-    pass
+BASE_DIR = Path(__file__).resolve().parents[2]
 
-def validate_ticker():
-    pass
+RAW_DATA_DIR = BASE_DIR / "data" / "raw"
 
 def download_stock_data():
     pass
 
+
 def save_raw_data():
     pass
 
+
 def generate_metadata():
     pass
+
 
 def main():
     pass

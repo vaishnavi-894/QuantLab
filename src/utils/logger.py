@@ -25,3 +25,31 @@ def setup_logger():
     Configure the application logger.
     Returns-logging.Logger
     """
+    
+    logger = logging.getLogger("QuantLab")
+    logger.setLevel(logging.INFO)
+     # Create logs directory if it does not exist.
+    if logger.hasHandlers():
+        return logger
+    # Create logs directory if it does not exist.
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+    # File handler
+    file_handler = logging.FileHandler(LOG_FILE)
+
+    # Console handler
+    console_handler = logging.StreamHandler()
+
+    # Common log format
+    formatter = logging.Formatter(
+        "%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+    file_handler.setFormatter(formatter)
+    console_handler.setFormatter(formatter)
+
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+
+    return logger
+    
