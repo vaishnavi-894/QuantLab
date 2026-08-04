@@ -19,6 +19,8 @@ This module DOES NOT
 - train models
 - create plots
 """
+from src.utils.config import load_config
+
 def load_config():
     pass
 
