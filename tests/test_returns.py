@@ -1,6 +1,7 @@
 import pandas as pd
-
+import numpy as np
 from src.analysis.returns import calculate_daily_returns
+from src.analysis.returns import calculate_log_returns
 
 
 def test_calculate_daily_returns():
@@ -37,3 +38,27 @@ def test_calculate_daily_returns():
 
     # First NaN from pct_change() should be removed
     assert len(daily_returns) == 2
+
+def test_calculate_log_returns():
+    """
+    Test logarithmic return calculation.
+    """
+    data = pd.DataFrame(
+        {
+            "Close": [100, 105, 110]
+        }
+    )
+
+    log_returns = calculate_log_returns(data)
+
+    # -------------------------------
+    # Assert
+    # -------------------------------
+
+    assert isinstance(log_returns, pd.Series)
+
+    expected = np.log(105 / 100)
+
+    assert round(log_returns.iloc[0], 6) == round(expected, 6)
+
+    assert len(log_returns) == 2
