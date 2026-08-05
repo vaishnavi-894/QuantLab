@@ -50,3 +50,36 @@ def split_dataset(
     random_state=random_state,
     shuffle=False,
 )
+def train_random_forest(
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+    n_estimators: int = 100,
+    random_state: int = 42,
+) -> RandomForestClassifier:
+    """
+    Train a Random Forest classifier.
+    Parameters - X_train : pd.DataFrame
+                Training features.
+
+                y_train : pd.Series
+                Training target.
+    n_estimators : int
+    Number of trees.
+
+    random_state : int
+        Random seed.
+
+    Returns : RandomForestClassifier
+            Trained model.
+    """
+    model = RandomForestClassifier(
+    n_estimators=n_estimators,
+    random_state=random_state,
+)
+
+    model.fit(
+        X_train,
+        y_train,
+    )
+
+    return model
