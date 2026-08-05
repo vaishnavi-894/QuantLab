@@ -14,6 +14,7 @@ This module should never
 """
 import joblib
 import pandas as pd
+from pathlib import Path
 
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
@@ -50,6 +51,7 @@ def split_dataset(
     random_state=random_state,
     shuffle=False,
 )
+
 def train_random_forest(
     X_train: pd.DataFrame,
     y_train: pd.Series,
@@ -83,3 +85,52 @@ def train_random_forest(
     )
 
     return model
+
+def save_model(
+    model,
+    filepath: str,
+):
+    """
+    Save a trained model to disk.
+    Parameters
+    model
+        Trained machine learning model.
+
+    filepath : str
+        Destination file path.
+    """
+
+    # Step 1
+    # Create parent directory if needed.
+    #
+    # Step 2
+    # Save model using joblib.
+
+    path = Path(filepath)
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    joblib.dump(
+        model,
+        path,
+    )
+
+def load_model(
+    filepath: str,
+):
+    """
+    Load a trained model.
+
+    Parameters
+    filepath : str
+        Saved model path.
+
+    Returns
+    object
+        Loaded model.
+    """
+
+    return joblib.load(filepath)

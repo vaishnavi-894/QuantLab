@@ -1,4 +1,6 @@
 import pandas as pd
+import tempfile
+import os
 
 from src.models.train import split_dataset
 from sklearn.ensemble import RandomForestClassifier
@@ -6,6 +8,8 @@ from sklearn.ensemble import RandomForestClassifier
 from src.models.train import (
     split_dataset,
     train_random_forest,
+    save_model,
+    load_model,
 )
 
 def test_split_dataset():
@@ -67,3 +71,55 @@ def test_train_random_forest():
         model,
         "feature_importances_",
     )
+
+def test_save_and_load_model():
+    """
+    Test saving and loading a trained model.
+    """
+    X = pd.DataFrame(
+        {
+            "feature1": range(100),
+            "feature2": range(100, 200),
+        }
+    )
+
+    y = pd.Series(
+        [0, 1] * 50
+    )
+
+    X_train, X_test, y_train, y_test = split_dataset(
+        X,
+        y,
+    )
+
+    model = train_random_forest(
+        X_train,
+        y_train,
+    )
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+
+        filepath = os.path.join(
+            temp_dir,
+            "random_forest.pkl",
+        )
+
+        # Save model
+
+        save_model(
+            model,
+            filepath,
+        )
+
+        assert os.path.exists(filepath)
+
+        # Load model
+
+        loaded_model = load_model(
+            filepath,
+        )
+
+        assert isinstance(
+            loaded_model,
+            RandomForestClassifier,
+        )
