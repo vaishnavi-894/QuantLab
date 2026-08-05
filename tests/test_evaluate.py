@@ -13,6 +13,7 @@ from src.models.evaluate import (
     evaluate_f1,
     evaluate_roc_auc,
     evaluate_confusion_matrix,
+    evaluate_model
 )
 
 
@@ -145,3 +146,27 @@ def test_evaluate_confusion_matrix():
     assert isinstance(matrix, np.ndarray)
 
     assert matrix.shape == (2, 2)
+
+def test_evaluate_model():
+    """
+    Test complete model evaluation.
+    """
+
+    model, X_test, y_test = create_sample_model()
+
+    metrics = evaluate_model(
+        model,
+        X_test,
+        y_test,
+    )
+
+    assert isinstance(metrics, dict)
+
+    assert "accuracy" in metrics
+    assert "precision" in metrics
+    assert "recall" in metrics
+    assert "f1_score" in metrics
+    assert "roc_auc" in metrics
+    assert "confusion_matrix" in metrics
+
+    assert isinstance(metrics["confusion_matrix"], np.ndarray)

@@ -142,3 +142,66 @@ def evaluate_confusion_matrix(
     )
 
     return matrix
+
+def evaluate_model(
+    model,
+    X_test: pd.DataFrame,
+    y_test: pd.Series,
+) -> dict:
+    """
+    Evaluate a trained model using all metrics.
+
+    Parameters
+    model
+        Trained classifier.
+
+    X_test : pd.DataFrame
+        Testing features.
+
+    y_test : pd.Series
+        Testing target.
+
+    Returns
+    dict
+        Dictionary containing evaluation metrics.
+    """
+    # Step 2
+    # Store metrics in dictionary.
+    #
+    # Step 3
+    # Return dictionary.
+
+    metrics = {
+        "accuracy": evaluate_accuracy(
+            model,
+            X_test,
+            y_test,
+        ),
+        "precision": evaluate_precision(
+            model,
+            X_test,
+            y_test,
+        ),
+        "recall": evaluate_recall(
+            model,
+            X_test,
+            y_test,
+        ),
+        "f1_score": evaluate_f1(
+            model,
+            X_test,
+            y_test,
+        ),
+        "roc_auc": evaluate_roc_auc(
+            model,
+            X_test,
+            y_test,
+        ),
+        "confusion_matrix": evaluate_confusion_matrix(
+            model,
+            X_test,
+            y_test,
+        ),
+    }
+
+    return metrics
