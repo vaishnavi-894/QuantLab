@@ -47,3 +47,59 @@ def calculate_log_returns(
     log_returns = log_returns.dropna()
 
     return log_returns
+
+def calculate_cumulative_returns(
+    daily_returns: pd.Series,
+) -> pd.Series:
+    """Calculate cumulative compounded returns.
+    Parameters - daily_returns : pd.Series
+    Daily percentage returns.
+    Returns - pd.Series
+    Cumulative returns.
+    """
+    # Step 1 - Add 1 to every daily return.
+    # 2 - Compute cumulative product.
+    # 3 - Subtract 1.
+    # 4 - Return cumulative returns.
+    cumulative_returns = (
+    1 + daily_returns
+).cumprod() - 1
+
+    return cumulative_returns
+
+def generate_return_statistics(
+    daily_returns: pd.Series,
+) -> dict:
+    
+    # Step 1 - Compute mean return.
+    # 2 - Compute median return.
+    # 3 - Compute standard deviation.
+    # 4 - Compute best day.
+    # 5 - Compute worst day.
+    # 6 - Count positive days.
+    # 7 - Count negative days.
+    # 8 - Return dictionary.
+
+    mean_return = daily_returns.mean()
+
+    median_return = daily_returns.median()
+
+    std_return = daily_returns.std()
+
+    best_day = daily_returns.max()
+
+    worst_day = daily_returns.min()
+
+    positive_days = (daily_returns > 0).sum()
+
+    negative_days = (daily_returns < 0).sum()
+
+    return {
+    "mean_return": mean_return,
+    "median_return": median_return,
+    "std_return": std_return,
+    "best_day": best_day,
+    "worst_day": worst_day,
+    "positive_days": positive_days,
+    "negative_days": negative_days,
+}
