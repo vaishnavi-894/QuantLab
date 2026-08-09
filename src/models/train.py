@@ -52,6 +52,36 @@ def split_dataset(
     shuffle=False,
 )
 
+def train_model(
+    model,
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+):
+    """
+    Train any scikit-learn model.
+
+    Parameters
+    model
+        Any scikit-learn estimator.
+
+    X_train : pd.DataFrame
+        Training features.
+
+    y_train : pd.Series
+        Training target.
+
+    Returns
+    object
+        Trained model.
+    """
+
+    model.fit(
+        X_train,
+        y_train,
+    )
+
+    return model
+
 def train_random_forest(
     X_train: pd.DataFrame,
     y_train: pd.Series,
@@ -84,7 +114,11 @@ def train_random_forest(
         y_train,
     )
 
-    return model
+    return train_model(
+    model,
+    X_train,
+    y_train,
+)
 
 def save_model(
     model,

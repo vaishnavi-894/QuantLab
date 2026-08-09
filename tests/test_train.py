@@ -4,12 +4,15 @@ import os
 
 from src.models.train import split_dataset
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+
 
 from src.models.train import (
     split_dataset,
     train_random_forest,
     save_model,
     load_model,
+    train_model
 )
 
 def test_split_dataset():
@@ -123,3 +126,34 @@ def test_save_and_load_model():
             loaded_model,
             RandomForestClassifier,
         )
+
+def test_train_model():
+
+    X = pd.DataFrame(
+        {
+            "feature1": range(100),
+            "feature2": range(100, 200),
+        }
+    )
+
+    y = pd.Series(
+        [0, 1] * 50
+    )
+
+    X_train, X_test, y_train, y_test = split_dataset(
+        X,
+        y,
+    )
+
+    model = LogisticRegression()
+
+    trained_model = train_model(
+        model,
+        X_train,
+        y_train,
+    )
+
+    assert isinstance(
+        trained_model,
+        LogisticRegression,
+    )
